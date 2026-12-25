@@ -1,0 +1,539 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import ChatAssistant from '../components/ChatAssistant.astro';
+
+// Canais oficiais de contato
+const whatsappUrl =
+  'https://wa.me/5571992912967?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20LSSE%20e%20gostaria%20de%20conversar.';
+const linkedinUrl = 'https://www.linkedin.com/company/lssoftwareengineering';
+const luisUrl = 'https://luissousa.dev';
+
+const services = [
+  {
+    number: '01',
+    title: 'Sistemas & APIs sob medida',
+    description:
+      'Arquitetura e desenvolvimento de aplicações web, APIs e integrações desenhadas para clareza, estabilidade e crescimento sustentável.',
+    icon: 'code',
+  },
+  {
+    number: '02',
+    title: 'Modernização de legados',
+    description:
+      'Transformamos sistemas antigos e difíceis de manter em bases vivas, testáveis e seguras — sem parar a operação do seu negócio.',
+    icon: 'refresh',
+  },
+  {
+    number: '03',
+    title: 'Performance & Web Institucional',
+    description:
+      'Landing pages, portais e experiências digitais ultrarrápidas, responsivas e preparadas para SEO e conversão desde o primeiro byte.',
+    icon: 'bolt',
+  },
+  {
+    number: '04',
+    title: 'Consultoria & Arquitetura',
+    description:
+      'Apoio técnico estratégico em decisões de stack, revisões de código, escalabilidade e estruturação de processos de engenharia.',
+    icon: 'compass',
+  },
+];
+
+const steps = [
+  {
+    step: '01',
+    title: 'Entendimento & Diagnóstico',
+    description:
+      'Mapeamos o problema real, o contexto técnico e os objetivos de negócio antes de escrever a primeira linha de código.',
+  },
+  {
+    step: '02',
+    title: 'Arquitetura & Entrega',
+    description:
+      'Desenhamos soluções enxutas e executamos em ciclos claros, com comunicação direta, código limpo e visibilidade constante.',
+  },
+  {
+    step: '03',
+    title: 'Evolução Contínua',
+    description:
+      'Entregamos projetos documentados e fáceis de manter, prontos para acompanhar a próxima fase da sua empresa.',
+  },
+];
+---
+
+<Layout>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-lsse-dark/8 bg-lsse-light/90 backdrop-blur-md">
+    <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
+      <a href="#inicio" class="flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-lsse-teal rounded-md" aria-label="LSSE — Voltar ao início">
+        <Logo variant="horizontal" theme="light" class="h-10 w-auto sm:h-11" />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+        <a href="#servicos" class="text-sm font-medium text-lsse-muted transition-colors hover:text-lsse-teal">
+          Serviços
+        </a>
+        <a href="#sobre" class="text-sm font-medium text-lsse-muted transition-colors hover:text-lsse-teal">
+          Sobre
+        </a>
+        <a href="#processo" class="text-sm font-medium text-lsse-muted transition-colors hover:text-lsse-teal">
+          Como trabalhamos
+        </a>
+        <a
+          href="#contato"
+          class="inline-flex items-center gap-2 rounded-full bg-lsse-teal px-5 py-2.5 text-sm font-semibold text-lsse-light shadow-sm transition-all hover:bg-lsse-petrol focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lsse-teal focus-visible:ring-offset-2"
+        >
+          <span>Falar com a LSSE</span>
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 10h10M11 6l4 4-4 4" />
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile toggle -->
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-lsse-dark/12 text-lsse-dark transition-colors hover:bg-lsse-teal-soft md:hidden"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobile-menu" class="hidden border-t border-lsse-dark/8 bg-lsse-light md:hidden">
+      <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4" aria-label="Navegação mobile">
+        <a href="#servicos" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-lsse-dark hover:bg-lsse-teal-soft hover:text-lsse-teal">
+          Serviços
+        </a>
+        <a href="#sobre" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-lsse-dark hover:bg-lsse-teal-soft hover:text-lsse-teal">
+          Sobre
+        </a>
+        <a href="#processo" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-lsse-dark hover:bg-lsse-teal-soft hover:text-lsse-teal">
+          Como trabalhamos
+        </a>
+        <a href="#contato" class="mobile-link mt-2 inline-flex items-center justify-center rounded-full bg-lsse-teal px-5 py-2.5 text-sm font-semibold text-lsse-light hover:bg-lsse-petrol">
+          Falar com a LSSE
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="relative overflow-hidden bg-brand-grid">
+      <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-lsse-teal/20 bg-white/80 px-4 py-1.5 text-xs font-medium text-lsse-petrol shadow-xs backdrop-blur-sm">
+            <span class="h-2 w-2 rounded-full bg-lsse-green" aria-hidden="true"></span>
+            <span class="font-mono tracking-tight">lsse.agency</span>
+            <span class="text-lsse-teal/40">·</span>
+            <span>Engenharia de Software</span>
+          </div>
+
+          <h1 class="text-4xl leading-[1.12] font-bold text-lsse-petrol sm:text-5xl lg:text-[3.35rem]">
+            Transformamos ideias complexas em
+            <span class="text-lsse-teal">software claro, vivo e escalável</span>.
+          </h1>
+
+          <div class="mt-5 h-1.5 w-20 rounded-full bg-lsse-green" aria-hidden="true"></div>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-lsse-muted sm:text-lg">
+            A <strong class="font-semibold text-lsse-dark">LSSE (Luis Sousa Software Engineering)</strong> une gestão e acolhimento com engenharia de ponta — sob liderança de <strong class="font-semibold text-lsse-dark">Tay (CEO)</strong> e visão técnica de <a href={luisUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-lsse-teal underline decoration-lsse-teal/40 underline-offset-4 transition-colors hover:text-lsse-petrol">Luis Sousa — LSSD (CVO)</a>.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#contato"
+              class="inline-flex items-center gap-2.5 rounded-full bg-lsse-teal px-7 py-3.5 text-sm font-semibold text-lsse-light shadow-md shadow-lsse-teal/20 transition-all hover:bg-lsse-petrol hover:shadow-lg"
+            >
+              <span>Iniciar uma conversa</span>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 10h10M11 6l4 4-4 4" />
+              </svg>
+            </a>
+            <a
+              href="#servicos"
+              class="inline-flex items-center gap-2 rounded-full border border-lsse-dark/15 bg-white/80 px-6 py-3.5 text-sm font-semibold text-lsse-dark transition-all hover:border-lsse-teal hover:text-lsse-teal"
+            >
+              Conhecer serviços
+            </a>
+          </div>
+        </div>
+
+        <!-- Brand Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md rounded-3xl border border-lsse-teal/15 bg-white p-8 shadow-xl shadow-lsse-petrol/6 sm:p-10">
+            <div class="pointer-events-none absolute -top-3 -right-3 h-20 w-20 rounded-full bg-lsse-green/12 blur-2xl" aria-hidden="true"></div>
+            <div class="flex justify-center py-4">
+              <Logo variant="vertical" theme="light" class="h-auto w-full max-w-[300px]" />
+            </div>
+
+            <div class="mt-6 border-t border-lsse-dark/8 pt-6">
+              <div class="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <p class="font-display text-2xl font-bold text-lsse-teal">20+</p>
+                  <p class="mt-1 text-xs leading-snug text-lsse-muted">anos em tecnologia</p>
+                </div>
+                <div class="border-x border-lsse-dark/8 px-2">
+                  <p class="font-display text-2xl font-bold text-lsse-petrol">&lt;/&gt;</p>
+                  <p class="mt-1 text-xs leading-snug text-lsse-muted">rigor técnico</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl font-bold text-lsse-green-dark">100%</p>
+                  <p class="mt-1 text-xs leading-snug text-lsse-muted">sob medida</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicos" class="border-t border-lsse-dark/8 bg-white py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold tracking-widest text-lsse-teal uppercase">
+            O que fazemos
+          </p>
+          <h2 class="mt-3 text-3xl font-bold text-lsse-petrol sm:text-4xl">
+            Serviços de engenharia de software
+          </h2>
+          <div class="mt-4 h-1 w-16 rounded-full bg-lsse-green" aria-hidden="true"></div>
+          <p class="mt-5 text-base leading-relaxed text-lsse-muted">
+            Da concepção técnica à evolução de sistemas críticos, atuamos com foco em qualidade de código, clareza arquitetural e resultado prático.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2">
+          {services.map((service) => (
+            <article class="group relative rounded-2xl border border-lsse-dark/8 bg-lsse-light p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-lsse-teal/35 hover:bg-white hover:shadow-lg hover:shadow-lsse-petrol/5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-lsse-teal-soft text-lsse-teal transition-colors group-hover:bg-lsse-teal group-hover:text-white">
+                  {service.icon === 'code' && (
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                  )}
+                  {service.icon === 'refresh' && (
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 12a9 9 0 0 0-15.5-6.36L3 8" />
+                      <path d="M3 3v5h5" />
+                      <path d="M3 12a9 9 0 0 0 15.5 6.36L21 16" />
+                      <path d="M16 16h5v5" />
+                    </svg>
+                  )}
+                  {service.icon === 'bolt' && (
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                  )}
+                  {service.icon === 'compass' && (
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                    </svg>
+                  )}
+                </div>
+                <span class="font-mono text-xs font-medium text-lsse-teal/70">
+                  {service.number}
+                </span>
+              </div>
+              <h3 class="mt-6 text-xl font-bold text-lsse-dark">
+                {service.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-lsse-muted sm:text-[0.95rem]">
+                {service.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Meaning -->
+    <section id="sobre" class="relative overflow-hidden bg-lsse-dark bg-brand-grid-dark py-20 text-lsse-light md:py-24">
+      <div class="pointer-events-none absolute -right-24 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-lsse-teal/15 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-semibold tracking-widest text-lsse-green uppercase">
+            Sobre a marca
+          </p>
+          <h2 class="mt-3 text-3xl font-bold text-white sm:text-4xl">
+            Técnica, sensibilidade e propósito em cada linha de código.
+          </h2>
+          <div class="mt-4 h-1 w-16 rounded-full bg-lsse-green" aria-hidden="true"></div>
+
+          <p class="mt-6 text-base leading-relaxed text-lsse-light/80">
+            A <strong class="font-semibold text-white">LSSE — Luis Sousa Software Engineering</strong> nasceu da união entre rigor científico, paixão por engenharia e uma trajetória de mais de duas décadas no universo da tecnologia.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-lsse-light/75">
+            Nosso propósito é traduzir ideias caóticas em soluções claras, transformar legados quebrados em sistemas vivos e conduzir negócios com segurança rumo à evolução digital.
+          </p>
+
+          <blockquote class="mt-8 border-l-4 border-lsse-green bg-white/5 px-6 py-4 rounded-r-xl">
+            <p class="text-base font-medium text-white italic sm:text-lg">
+              “Consciência é a simetria no emaranhado.”
+            </p>
+            <footer class="mt-1.5 text-sm text-lsse-light/65">
+              É ver a lógica seguir reto onde tudo parece distorcido — é assim que código vira função com propósito.
+            </footer>
+          </blockquote>
+
+          <!-- Leadership pills -->
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+              <picture class="h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-lsse-green/70 bg-[#d8eef2]">
+                <source srcset="/images/tay-avatar.webp" type="image/webp" />
+                <img
+                  src="/images/tay-avatar.jpg"
+                  alt="Tay — CEO da LSSE"
+                  width="320"
+                  height="320"
+                  class="h-full w-full object-cover object-top"
+                  loading="lazy"
+                />
+              </picture>
+              <div>
+                <p class="font-display text-sm font-bold text-white">Tay</p>
+                <p class="text-xs font-medium text-lsse-green">CEO · LSSE</p>
+              </div>
+            </div>
+
+            <a
+              href={luisUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition-colors hover:border-lsse-teal hover:bg-white/10"
+            >
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-lsse-teal/70 bg-lsse-teal/20 font-mono text-xs font-bold text-[#7FD3E2]">
+                LSSD
+              </div>
+              <div class="min-w-0">
+                <p class="font-display text-sm font-bold text-white group-hover:text-[#7FD3E2]">
+                  Luis Sousa
+                </p>
+                <p class="text-xs font-medium text-lsse-light/70">
+                  CVO · <span class="underline decoration-white/30 underline-offset-2">luissousa.dev</span>
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border border-white/10 bg-lsse-dark-surface/80 p-8 backdrop-blur-sm">
+            <div class="mb-6 flex items-center gap-4">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white p-2.5 shadow-sm">
+                <Logo variant="symbol" theme="light" class="h-full w-full object-contain" />
+              </div>
+              <div>
+                <p class="font-display text-lg font-bold text-white">Significado do símbolo</p>
+                <p class="text-xs text-lsse-light/60">União entre visão e código</p>
+              </div>
+            </div>
+
+            <ul class="space-y-5 border-t border-white/10 pt-6">
+              <li class="flex items-start gap-4">
+                <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-lsse-teal/25 font-mono text-xs font-bold text-[#7FD3E2]">
+                  &lt;&gt;
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-white">Domínio técnico</p>
+                  <p class="mt-1 text-sm text-lsse-light/70">
+                    Os colchetes de código refletem a origem em engenharia e precisão no desenvolvimento digital.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-lsse-green/20 text-lsse-green">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="7" />
+                    <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-white">Amplitude &amp; evolução</p>
+                  <p class="mt-1 text-sm text-lsse-light/70">
+                    A forma orbital representa visão de futuro, transformação e inovação aplicada ao negócio.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="processo" class="bg-lsse-light py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold tracking-widest text-lsse-teal uppercase">
+            Como trabalhamos
+          </p>
+          <h2 class="mt-3 text-3xl font-bold text-lsse-petrol sm:text-4xl">
+            Simples, direto e orientado a engenharia de verdade.
+          </h2>
+          <div class="mt-4 h-1 w-16 rounded-full bg-lsse-green" aria-hidden="true"></div>
+        </div>
+
+        <div class="mt-12 grid gap-8 md:grid-cols-3">
+          {steps.map((item) => (
+            <div class="relative border-t-2 border-lsse-teal/25 pt-6">
+              <span class="font-mono text-sm font-bold text-lsse-teal">{item.step}</span>
+              <h3 class="mt-3 text-lg font-bold text-lsse-dark">{item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-lsse-muted">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section id="contato" class="border-t border-lsse-dark/8 bg-white py-20 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-lsse-petrol via-lsse-teal-dark to-lsse-teal p-10 text-center text-white shadow-xl shadow-lsse-petrol/15 sm:p-14">
+          <div class="pointer-events-none absolute -left-16 -bottom-16 h-64 w-64 rounded-full bg-lsse-green/20 blur-3xl" aria-hidden="true"></div>
+          <div class="relative">
+            <span class="inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-1.5 text-xs font-medium text-white/95 backdrop-blur-sm">
+              <span class="h-2 w-2 rounded-full bg-lsse-green" aria-hidden="true"></span>
+              Disponível para novos projetos
+            </span>
+            <h2 class="mt-6 text-3xl font-bold text-white sm:text-4xl">
+              Vamos tirar sua próxima solução do papel?
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85">
+              Conte um pouco sobre seu desafio técnico, sistema legado ou novo produto. Retornamos com clareza sobre caminhos, escopo e próximos passos.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Falar pelo WhatsApp"
+                title="WhatsApp"
+                class="group inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-lsse-green text-lsse-dark shadow-lg shadow-lsse-green/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-lsse-teal"
+              >
+                <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29Z" />
+                </svg>
+              </a>
+
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Conectar no LinkedIn"
+                title="LinkedIn"
+                class="group inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-white/30 bg-white/12 text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-lsse-teal hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-lsse-teal"
+              >
+                <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-lsse-dark text-lsse-light/75">
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <div class="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-10 sm:flex-row sm:items-center">
+        <div>
+          <Logo variant="horizontal" theme="dark" class="h-10 w-auto" />
+          <p class="mt-3 max-w-sm text-sm text-lsse-light/60">
+            Agência de engenharia de software — construindo sistemas sólidos e evoluindo negócios com tecnologia.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-start gap-5 sm:items-end">
+          <nav class="flex flex-wrap gap-6 text-sm" aria-label="Links do rodapé">
+            <a href="#servicos" class="transition-colors hover:text-white">Serviços</a>
+            <a href="#sobre" class="transition-colors hover:text-white">Sobre</a>
+            <a href="#processo" class="transition-colors hover:text-white">Processo</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              title="WhatsApp"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-lsse-light/80 transition-colors hover:border-lsse-green hover:bg-lsse-green hover:text-lsse-dark"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29Z" />
+              </svg>
+            </a>
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-lsse-light/80 transition-colors hover:border-lsse-teal hover:bg-lsse-teal hover:text-white"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col items-start justify-between gap-3 text-xs text-lsse-light/55 sm:flex-row sm:items-center">
+        <p>© {new Date().getFullYear()} LSSE — Luis Sousa Software Engineering. Todos os direitos reservados.</p>
+        <p class="font-mono text-lsse-light/60">lsse.agency</p>
+      </div>
+    </div>
+  </footer>
+
+  <ChatAssistant whatsappNumber="5571992912967" linkedinUrl={linkedinUrl} luisUrl={luisUrl} />
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    const setMenu = (open: boolean) => {
+      if (!menuToggle || !mobileMenu || !iconOpen || !iconClose) return;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      mobileMenu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    menuToggle?.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenu(!isOpen);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+  </script>
+</Layout>

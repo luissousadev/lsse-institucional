@@ -1,0 +1,898 @@
+---
+interface Props {
+  whatsappNumber?: string;
+  linkedinUrl?: string;
+  luisUrl?: string;
+}
+
+const {
+  whatsappNumber = '5571992912967',
+  linkedinUrl = 'https://www.linkedin.com/company/lssoftwareengineering',
+  luisUrl = 'https://luissousa.dev',
+} = Astro.props;
+
+const quickPrompts = [
+  'Quem é a Tay?',
+  'Quem é o Luis Sousa (LSSD)?',
+  'Quais serviços vocês oferecem?',
+  'Quanto custa um projeto?',
+  'Vocês modernizam legados?',
+  'Como falar no WhatsApp?',
+];
+---
+
+<div
+  id="lsse-chat-root"
+  class="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3 sm:right-5 sm:bottom-5"
+  data-whatsapp={whatsappNumber}
+  data-linkedin={linkedinUrl}
+  data-luis={luisUrl}
+>
+  <!-- Chat Panel -->
+  <section
+    id="lsse-chat-panel"
+    role="dialog"
+    aria-label="Conversar com Tay — CEO da LSSE"
+    aria-modal="false"
+    class="hidden w-[372px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-lsse-teal/25 bg-white shadow-2xl shadow-lsse-petrol/25"
+  >
+    <!-- Interactive Tay Header Stage -->
+    <header
+      id="tay-stage"
+      data-state="idle"
+      class="relative overflow-hidden bg-gradient-to-br from-lsse-petrol via-lsse-teal-dark to-lsse-teal px-4 pt-3.5 pb-4 text-white"
+    >
+      <div
+        class="pointer-events-none absolute -right-10 -bottom-10 h-36 w-36 rounded-full bg-lsse-green/20 blur-2xl"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Top toolbar -->
+      <div class="relative mb-2.5 flex items-center justify-between">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-white/90 uppercase backdrop-blur-sm">
+          <span id="tay-status-dot" class="h-1.5 w-1.5 rounded-full bg-lsse-green" aria-hidden="true"></span>
+          <span id="tay-status-text">Online agora</span>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button
+            id="lsse-chat-reset"
+            type="button"
+            title="Reiniciar conversa"
+            aria-label="Reiniciar conversa"
+            class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <button
+            id="lsse-chat-close"
+            type="button"
+            title="Fechar chat"
+            aria-label="Fechar chat"
+            class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tay interactive avatar + identity -->
+      <div class="relative flex items-center gap-3.5">
+        <button
+          id="tay-stage-avatar-btn"
+          type="button"
+          title="Clique para dar um oi para a Tay"
+          aria-label="Interagir com a Tay"
+          class="tay-character relative h-20 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-white/50 bg-[#d8eef2] shadow-lg shadow-lsse-petrol/40 transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-lsse-green"
+        >
+          <picture>
+            <source srcset="/images/tay-portrait.webp" type="image/webp" />
+            <img
+              src="/images/tay-avatar.jpg"
+              alt="Tay — CEO da LSSE"
+              width="480"
+              height="640"
+              class="h-full w-full object-cover object-top"
+            />
+          </picture>
+        </button>
+
+        <!-- Reaction pill -->
+        <span
+          id="tay-reaction"
+          class="pointer-events-none absolute -top-1 left-12 flex h-7 w-7 items-center justify-center rounded-full border border-lsse-teal/20 bg-white text-sm shadow-md transition-transform duration-200"
+          aria-hidden="true"
+        >
+          👋
+        </span>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <h2 class="font-display text-lg leading-none font-bold text-white">Tay</h2>
+            <span class="rounded-md bg-lsse-green px-1.5 py-0.5 font-mono text-[10px] leading-none font-bold text-lsse-dark">
+              CEO
+            </span>
+          </div>
+          <p class="mt-1 text-xs leading-snug text-white/85">
+            LSSE · Luis Sousa Software Engineering
+          </p>
+
+          <!-- Equalizer bars (animate when Tay is speaking/responding) -->
+          <div class="mt-2.5 flex items-center gap-2">
+            <div class="tay-wave flex h-4 items-end gap-[3px]" aria-hidden="true">
+              <span class="tay-wave-bar h-1.5 w-[3px] rounded-full bg-lsse-green"></span>
+              <span class="tay-wave-bar h-2.5 w-[3px] rounded-full bg-lsse-green"></span>
+              <span class="tay-wave-bar h-3.5 w-[3px] rounded-full bg-lsse-green"></span>
+              <span class="tay-wave-bar h-2 w-[3px] rounded-full bg-lsse-green"></span>
+              <span class="tay-wave-bar h-1.5 w-[3px] rounded-full bg-lsse-green"></span>
+            </div>
+            <span id="tay-mood-label" class="text-[11px] font-medium text-white/80">
+              Pronta para conversar
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div
+      id="lsse-chat-messages"
+      class="flex max-h-[310px] min-h-[240px] flex-col gap-3 overflow-y-auto bg-lsse-light px-4 py-4"
+      aria-live="polite"
+    ></div>
+
+    <!-- Quick Suggestions -->
+    <div
+      id="lsse-chat-suggestions"
+      class="flex gap-2 overflow-x-auto border-t border-lsse-dark/6 bg-white px-4 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      aria-label="Perguntas rápidas"
+    >
+      {quickPrompts.map((prompt) => (
+        <button
+          type="button"
+          data-prompt={prompt}
+          class="lsse-quick-btn shrink-0 rounded-full border border-lsse-teal/25 bg-lsse-teal-soft/60 px-3 py-1.5 text-xs font-medium text-lsse-petrol transition-colors hover:border-lsse-teal hover:bg-lsse-teal hover:text-white"
+        >
+          {prompt}
+        </button>
+      ))}
+    </div>
+
+    <!-- Input Form -->
+    <form
+      id="lsse-chat-form"
+      class="flex items-center gap-2 border-t border-lsse-dark/8 bg-white px-3 py-3"
+    >
+      <label for="lsse-chat-input" class="sr-only">Converse com a Tay</label>
+      <input
+        id="lsse-chat-input"
+        type="text"
+        maxlength="400"
+        autocomplete="off"
+        placeholder="Pergunte algo para a Tay..."
+        class="h-10 flex-1 rounded-full border border-lsse-dark/12 bg-lsse-light px-4 text-sm text-lsse-dark placeholder:text-lsse-muted/75 focus:border-lsse-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-lsse-teal/20"
+      />
+      <button
+        type="submit"
+        aria-label="Enviar mensagem para a Tay"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lsse-teal text-white shadow-sm transition-colors hover:bg-lsse-petrol focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lsse-teal focus-visible:ring-offset-2"
+      >
+        <svg class="h-4 w-4 translate-x-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 2-7 20-4-9-9-4Z" />
+          <path d="M22 2 11 13" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Floating Launcher (Callout Bubble + Tay Character Button) -->
+  <div class="flex items-center gap-3">
+    <!-- Callout bubble -->
+    <div
+      id="tay-callout"
+      class="tay-callout-anim relative flex items-center gap-2.5 rounded-2xl border border-lsse-teal/20 bg-white py-2.5 pr-3 pl-4 shadow-xl shadow-lsse-petrol/15"
+    >
+      <button
+        id="tay-callout-trigger"
+        type="button"
+        class="text-left focus:outline-none"
+      >
+        <p class="font-display text-xs leading-tight font-bold text-lsse-petrol">
+          Oi! Sou a Tay 👋
+        </p>
+        <p class="mt-0.5 text-[11px] leading-tight text-lsse-muted">
+          CEO da LSSE · Posso ajudar?
+        </p>
+      </button>
+      <button
+        id="tay-callout-dismiss"
+        type="button"
+        aria-label="Fechar chamada da Tay"
+        class="inline-flex h-5 w-5 items-center justify-center rounded-full text-lsse-muted/60 transition-colors hover:bg-lsse-light hover:text-lsse-dark"
+      >
+        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <!-- Bubble tail -->
+      <span
+        class="pointer-events-none absolute top-1/2 -right-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-t border-r border-lsse-teal/20 bg-white"
+        aria-hidden="true"
+      ></span>
+    </div>
+
+    <!-- Tay floating character button -->
+    <button
+      id="lsse-chat-toggle"
+      type="button"
+      aria-label="Conversar com a Tay, CEO da LSSE"
+      aria-expanded="false"
+      aria-controls="lsse-chat-panel"
+      class="tay-fab-float group relative inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lsse-teal focus-visible:ring-offset-2"
+    >
+      <!-- Animated halo ring -->
+      <span
+        class="tay-fab-ring pointer-events-none absolute -inset-1 rounded-full border-2 border-lsse-green/60"
+        aria-hidden="true"
+      ></span>
+
+      <!-- Avatar circle -->
+      <span
+        id="lsse-chat-icon-open"
+        class="relative block h-16 w-16 overflow-hidden rounded-full border-[3px] border-white bg-[#d8eef2] shadow-xl shadow-lsse-petrol/30 ring-2 ring-lsse-teal transition-transform duration-200 group-hover:scale-105"
+      >
+        <picture>
+          <source srcset="/images/tay-avatar.webp" type="image/webp" />
+          <img
+            src="/images/tay-avatar.jpg"
+            alt="Tay — Assistente virtual e CEO da LSSE"
+            width="320"
+            height="320"
+            class="h-full w-full object-cover object-top"
+          />
+        </picture>
+      </span>
+
+      <!-- Close icon state -->
+      <span
+        id="lsse-chat-icon-close"
+        class="hidden h-14 w-14 items-center justify-center rounded-full border-2 border-white/80 bg-gradient-to-br from-lsse-teal to-lsse-petrol text-white shadow-xl shadow-lsse-petrol/30 transition-transform duration-200 group-hover:scale-105"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </span>
+
+      <!-- Online status badge -->
+      <span
+        id="lsse-chat-badge"
+        class="absolute right-0 bottom-0.5 h-4 w-4 rounded-full border-2 border-white bg-lsse-green shadow-xs"
+        aria-hidden="true"
+      ></span>
+    </button>
+  </div>
+</div>
+
+<style>
+  @keyframes tay-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes tay-ring-pulse {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.75;
+    }
+    70% {
+      transform: scale(1.16);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.16);
+      opacity: 0;
+    }
+  }
+
+  @keyframes tay-breathe {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-3px) scale(1.02);
+    }
+  }
+
+  @keyframes tay-think {
+    0%, 100% {
+      transform: rotate(-2.5deg) translateY(-1px);
+    }
+    50% {
+      transform: rotate(2.5deg) translateY(-4px);
+    }
+  }
+
+  @keyframes tay-speak {
+    0%, 100% {
+      transform: translateY(0) scale(1.01);
+    }
+    25% {
+      transform: translateY(-4px) scale(1.04) rotate(1.5deg);
+    }
+    75% {
+      transform: translateY(-2px) scale(1.03) rotate(-1.5deg);
+    }
+  }
+
+  @keyframes tay-wave-bar {
+    0%, 100% {
+      transform: scaleY(0.35);
+      opacity: 0.65;
+    }
+    50% {
+      transform: scaleY(1.25);
+      opacity: 1;
+    }
+  }
+
+  @keyframes lsse-dot-bounce {
+    0%, 80%, 100% {
+      transform: translateY(0);
+      opacity: 0.45;
+    }
+    40% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+
+  .tay-fab-float {
+    animation: tay-float 3.6s ease-in-out infinite;
+  }
+
+  .tay-fab-ring {
+    animation: tay-ring-pulse 2.6s ease-out infinite;
+  }
+
+  .tay-callout-anim {
+    animation: tay-float 4.2s ease-in-out infinite;
+  }
+
+  #tay-stage[data-state='idle'] .tay-character {
+    animation: tay-breathe 4s ease-in-out infinite;
+  }
+
+  #tay-stage[data-state='thinking'] .tay-character {
+    animation: tay-think 0.9s ease-in-out infinite;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.45);
+  }
+
+  #tay-stage[data-state='speaking'] .tay-character {
+    animation: tay-speak 0.75s ease-in-out infinite;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.7);
+  }
+
+  #tay-stage[data-state='idle'] .tay-wave-bar {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  #tay-stage[data-state='thinking'] .tay-wave-bar,
+  #tay-stage[data-state='speaking'] .tay-wave-bar {
+    transform-origin: bottom;
+    animation: tay-wave-bar 0.55s ease-in-out infinite;
+  }
+
+  #tay-stage[data-state='thinking'] .tay-wave-bar:nth-child(2),
+  #tay-stage[data-state='speaking'] .tay-wave-bar:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  #tay-stage[data-state='thinking'] .tay-wave-bar:nth-child(3),
+  #tay-stage[data-state='speaking'] .tay-wave-bar:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  #tay-stage[data-state='thinking'] .tay-wave-bar:nth-child(4),
+  #tay-stage[data-state='speaking'] .tay-wave-bar:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+
+  #tay-stage[data-state='thinking'] .tay-wave-bar:nth-child(5),
+  #tay-stage[data-state='speaking'] .tay-wave-bar:nth-child(5) {
+    animation-delay: 0.15s;
+  }
+
+  :global(.lsse-typing-dot) {
+    animation: lsse-dot-bounce 1.2s infinite ease-in-out;
+  }
+
+  :global(.lsse-typing-dot:nth-child(2)) {
+    animation-delay: 0.15s;
+  }
+
+  :global(.lsse-typing-dot:nth-child(3)) {
+    animation-delay: 0.3s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tay-fab-float,
+    .tay-fab-ring,
+    .tay-callout-anim,
+    #tay-stage .tay-character,
+    #tay-stage .tay-wave-bar {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('lsse-chat-root');
+  const toggleBtn = document.getElementById('lsse-chat-toggle');
+  const closeBtn = document.getElementById('lsse-chat-close');
+  const resetBtn = document.getElementById('lsse-chat-reset');
+  const panel = document.getElementById('lsse-chat-panel');
+  const messagesEl = document.getElementById('lsse-chat-messages');
+  const form = document.getElementById('lsse-chat-form');
+  const input = document.getElementById('lsse-chat-input') as HTMLInputElement | null;
+  const iconOpen = document.getElementById('lsse-chat-icon-open');
+  const iconClose = document.getElementById('lsse-chat-icon-close');
+  const badge = document.getElementById('lsse-chat-badge');
+  const callout = document.getElementById('tay-callout');
+  const calloutTrigger = document.getElementById('tay-callout-trigger');
+  const calloutDismiss = document.getElementById('tay-callout-dismiss');
+  const stage = document.getElementById('tay-stage');
+  const stageAvatarBtn = document.getElementById('tay-stage-avatar-btn');
+  const reactionEl = document.getElementById('tay-reaction');
+  const statusTextEl = document.getElementById('tay-status-text');
+  const moodLabelEl = document.getElementById('tay-mood-label');
+  const quickBtns = document.querySelectorAll('.lsse-quick-btn');
+
+  const whatsappNumber = root?.dataset.whatsapp || '5571992912967';
+  const linkedinUrl =
+    root?.dataset.linkedin || 'https://www.linkedin.com/company/lssoftwareengineering';
+  const luisUrl = root?.dataset.luis || 'https://luissousa.dev';
+
+  let calloutDismissed = false;
+  let stateTimer: number | undefined;
+
+  const makeWhatsAppUrl = (text: string) =>
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+  type TayState = 'idle' | 'thinking' | 'speaking';
+
+  const setTayState = (state: TayState, emoji?: string, moodText?: string) => {
+    if (!stage) return;
+    stage.setAttribute('data-state', state);
+    if (statusTextEl) {
+      statusTextEl.textContent =
+        state === 'thinking'
+          ? 'Pensando...'
+          : state === 'speaking'
+            ? 'Respondendo...'
+            : 'Online agora';
+    }
+    if (moodLabelEl) {
+      moodLabelEl.textContent =
+        moodText ??
+        (state === 'thinking'
+          ? 'Preparando sua resposta'
+          : state === 'speaking'
+            ? 'Tay está falando'
+            : 'Pronta para conversar');
+    }
+    if (reactionEl && emoji) {
+      reactionEl.textContent = emoji;
+      reactionEl.style.transform = 'scale(1.25)';
+      window.setTimeout(() => {
+        if (reactionEl) reactionEl.style.transform = 'scale(1)';
+      }, 220);
+    }
+  };
+
+  interface BotReply {
+    text: string;
+    emoji?: string;
+    cta?: { label: string; href: string };
+  }
+
+  interface FaqEntry {
+    keywords: string[];
+    reply: (question: string) => BotReply;
+  }
+
+  const faqEntries: FaqEntry[] = [
+    {
+      keywords: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'hello', 'hey', 'tudo bem', 'opa'],
+      reply: () => ({
+        emoji: '👋',
+        text: 'Oi! Que bom te ver por aqui 😊\n\nSou a Tay, CEO da LSSE. Posso tirar dúvidas sobre nossos serviços, modernização de legados, prazos, investimentos ou apresentar o Luis Sousa (LSSD), nosso CVO.',
+      }),
+    },
+    {
+      keywords: ['tay', 'ceo', 'seu nome', 'quem e voce', 'assistente', 'atendente', 'boneca', 'ia'],
+      reply: () => ({
+        emoji: '✨',
+        text: 'Prazer! Eu sou a Tay, CEO da LSSE — Luis Sousa Software Engineering.\n\nEstou aqui para receber você, responder dúvidas rapidamente sobre a agência e conectar sua empresa com a nossa liderança técnica e o nosso time!',
+      }),
+    },
+    {
+      keywords: ['luis', 'lssd', 'cvo', 'fundador', 'luissousa', 'visionario', 'criador', 'mago', 'portfolio', 'portifolio'],
+      reply: () => ({
+        emoji: '🚀',
+        text: 'Luis Sousa (LSSD) é o CVO (Chief Visionary Officer) da LSSE — cientista por formação, engenheiro de software e com mais de duas décadas de experiência em tecnologia.\n\nVocê pode conhecer mais da trajetória e projetos dele em luissousa.dev!',
+        cta: {
+          label: 'Visitar luissousa.dev',
+          href: luisUrl,
+        },
+      }),
+    },
+    {
+      keywords: ['servico', 'servicos', 'faz', 'fazem', 'oferece', 'oferecem', 'atua', 'atuacao', 'especialidade', 'solucoes', 'trabalham com'],
+      reply: () => ({
+        emoji: '💡',
+        text: 'Na LSSE atuamos em 4 frentes principais:\n\n• Sistemas & APIs sob medida (aplicações web e integrações)\n• Modernização de sistemas legados\n• Performance & Web Institucional (landing pages e portais ultra-leves)\n• Consultoria técnica & Arquitetura de software',
+        cta: {
+          label: 'Falar sobre meu projeto',
+          href: makeWhatsAppUrl('Olá! Conversei com a Tay no site da LSSE e quero saber mais sobre os serviços.'),
+        },
+      }),
+    },
+    {
+      keywords: ['legado', 'legados', 'antigo', 'antigos', 'refator', 'moderniz', 'quebrado', 'manutencao', 'migra', 'atualizar sistema'],
+      reply: () => ({
+        emoji: '🛠️',
+        text: 'Sim! Modernizar legados é uma das especialidades da LSSE. Começamos com um diagnóstico técnico para entender gargalos, riscos e dependências — e evoluímos o sistema em etapas seguras, sem interromper a operação do negócio.',
+        cta: {
+          label: 'Avaliar meu sistema legado',
+          href: makeWhatsAppUrl('Olá! Conversei com a Tay sobre modernizar um sistema legado.'),
+        },
+      }),
+    },
+    {
+      keywords: ['preco', 'valor', 'custa', 'custo', 'orcamento', 'investimento', 'quanto', 'cobra', 'cobram', 'pagar', 'mensalidade', 'fee'],
+      reply: () => ({
+        emoji: '💬',
+        text: 'Cada projeto tem um escopo próprio — uma landing page institucional tem investimento bem diferente de uma plataforma sob medida ou modernização de legado.\n\nDepois de uma conversa rápida para entender o objetivo, enviamos uma proposta clara com escopo, etapas e valor.',
+        cta: {
+          label: 'Solicitar orçamento no WhatsApp',
+          href: makeWhatsAppUrl('Olá! Gostaria de solicitar um orçamento com a LSSE (vim pela Tay).'),
+        },
+      }),
+    },
+    {
+      keywords: ['prazo', 'tempo', 'demora', 'entrega', 'entregas', 'quando', 'duracao', 'semanas', 'meses', 'rapido'],
+      reply: () => ({
+        emoji: '⏱️',
+        text: 'Depende da complexidade:\n\n• Landing page institucional: geralmente de 1 a 3 semanas\n• Sistemas sob medida / APIs: entregas em ciclos (sprints)\n• Consultoria e diagnóstico técnico: início conforme agenda',
+      }),
+    },
+    {
+      keywords: ['processo', 'funciona', 'etapa', 'etapas', 'metodologia', 'como trabalham', 'passo'],
+      reply: () => ({
+        emoji: '🧭',
+        text: 'Trabalhamos em 3 passos diretos:\n\n1. Entendimento & Diagnóstico — mapeamos o problema real e o contexto técnico.\n2. Arquitetura & Entrega — executamos em ciclos claros, com comunicação direta e código limpo.\n3. Evolução Contínua — entregamos tudo documentado e pronto para crescer.',
+      }),
+    },
+    {
+      keywords: ['site', 'landing', 'pagina', 'institucional', 'seo', 'performance', 'velocidade', 'astro', 'tailwind', 'responsivo'],
+      reply: () => ({
+        emoji: '⚡',
+        text: 'Desenvolvemos landing pages e sites institucionais ultra-leves, responsivos e focados em Core Web Vitals e SEO — como este próprio site da LSSE (feito em Astro + Tailwind CSS v4).',
+        cta: {
+          label: 'Quero um site rápido assim',
+          href: makeWhatsAppUrl('Olá! Vi o site da LSSE e falei com a Tay — tenho interesse em uma landing page.'),
+        },
+      }),
+    },
+    {
+      keywords: ['consultoria', 'arquitetura', 'revisao', 'code review', 'auditoria', 'escalar', 'escalabilidade', 'cto', 'lideranca'],
+      reply: () => ({
+        emoji: '📐',
+        text: 'Sim! Oferecemos consultoria técnica para decisões de arquitetura, revisão de código, melhoria de performance, boas práticas e apoio estratégico para times de engenharia.',
+      }),
+    },
+    {
+      keywords: ['stack', 'tecnologia', 'linguagem', 'framework', 'react', 'node', 'python', 'java', 'firebase', 'cloud', 'gcp', 'aws'],
+      reply: () => ({
+        emoji: '🧩',
+        text: 'Escolhemos a tecnologia conforme o problema, nunca por modismo. Trabalhamos com arquiteturas modernas para web, APIs, cloud (GCP/Firebase e outros provedores), além de integração e evolução de stacks existentes.',
+      }),
+    },
+    {
+      keywords: ['sobre', 'lsse', 'historia', 'experiencia', 'anos', 'marca', 'significado', 'logo', 'simbolo', 'equipe', 'lider'],
+      reply: () => ({
+        emoji: '🌐',
+        text: 'A LSSE (Luis Sousa Software Engineering) une gestão e acolhimento com engenharia de ponta:\n\n• Tay — CEO da LSSE\n• Luis Sousa (LSSD) — CVO da LSSE, com mais de duas décadas em tecnologia\n\nNo símbolo, a órbita representa amplitude e evolução, e os colchetes <> representam o domínio técnico do código.',
+        cta: {
+          label: 'Conhecer Luis Sousa (LSSD)',
+          href: luisUrl,
+        },
+      }),
+    },
+    {
+      keywords: ['instagram', 'insta', 'rede social', 'redes'],
+      reply: () => ({
+        emoji: '🔗',
+        text: 'Ainda não temos perfil oficial no Instagram — no momento nossos canais oficiais são o WhatsApp e a página da LSSE no LinkedIn.',
+        cta: {
+          label: 'Abrir LinkedIn da LSSE',
+          href: linkedinUrl,
+        },
+      }),
+    },
+    {
+      keywords: ['linkedin', 'empresa', 'perfil'],
+      reply: () => ({
+        emoji: '💼',
+        text: 'Você pode acompanhar e se conectar com a LSSE diretamente pelo nosso LinkedIn oficial!',
+        cta: {
+          label: 'Abrir LinkedIn da LSSE',
+          href: linkedinUrl,
+        },
+      }),
+    },
+    {
+      keywords: ['whatsapp', 'zap', 'wpp', 'contato', 'falar', 'conversar', 'telefone', 'numero', 'reuniao', 'agendar', 'atendimento', 'humano', 'email', 'e-mail'],
+      reply: () => ({
+        emoji: '💚',
+        text: 'O jeito mais rápido de falar com a gente é pelo WhatsApp! É só clicar abaixo para iniciar a conversa.',
+        cta: {
+          label: 'Conversar no WhatsApp',
+          href: makeWhatsAppUrl('Olá! Vim pelo chat com a Tay no site da LSSE e gostaria de conversar.'),
+        },
+      }),
+    },
+    {
+      keywords: ['obrigado', 'obrigada', 'valeu', 'vlw', 'show', 'otimo', 'legal', 'perfeito', 'tchau', 'ate mais'],
+      reply: () => ({
+        emoji: '😊',
+        text: 'Por nada! Foi ótimo conversar com você. Se surgir qualquer outra dúvida, é só me chamar por aqui ou direto no WhatsApp!',
+      }),
+    },
+  ];
+
+  const normalize = (str: string) =>
+    str
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\w\s<>]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const findAnswer = (rawQuestion: string): BotReply => {
+    const q = normalize(rawQuestion);
+    let bestScore = 0;
+    let bestEntry: FaqEntry | null = null;
+
+    for (const entry of faqEntries) {
+      let score = 0;
+      for (const kw of entry.keywords) {
+        const nkw = normalize(kw);
+        if (!nkw) continue;
+        if (nkw.length <= 3) {
+          const re = new RegExp(`(?:^|\\s)${nkw}(?:$|\\s)`);
+          if (re.test(q)) score += 3;
+        } else if (q.includes(nkw)) {
+          score += nkw.includes(' ') ? 5 : 4;
+        }
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestEntry = entry;
+      }
+    }
+
+    if (bestEntry && bestScore > 0) {
+      return bestEntry.reply(rawQuestion);
+    }
+
+    return {
+      emoji: '🤝',
+      text: 'Ótima pergunta! Como ainda estou com respostas rápidas por aqui, prefiro encaminhar sua dúvida para atendimento direto no WhatsApp e te responder com toda atenção.',
+      cta: {
+        label: 'Enviar dúvida no WhatsApp',
+        href: makeWhatsAppUrl(`Olá! Falei com a Tay no site da LSSE com a seguinte dúvida: ${rawQuestion}`),
+      },
+    };
+  };
+
+  const scrollToBottom = () => {
+    if (!messagesEl) return;
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  };
+
+  const createTayMiniAvatar = () => {
+    const img = document.createElement('img');
+    img.src = '/images/tay-avatar.webp';
+    img.alt = 'Tay';
+    img.width = 28;
+    img.height = 28;
+    img.className = 'h-7 w-7 shrink-0 rounded-full border border-lsse-teal/25 bg-[#d8eef2] object-cover object-top';
+    return img;
+  };
+
+  const appendMessage = (sender: 'bot' | 'user', reply: BotReply) => {
+    if (!messagesEl) return;
+
+    const row = document.createElement('div');
+    row.className =
+      sender === 'user' ? 'flex justify-end' : 'flex items-end gap-2';
+
+    if (sender === 'bot') {
+      row.appendChild(createTayMiniAvatar());
+    }
+
+    const col = document.createElement('div');
+    col.className =
+      sender === 'user' ? 'flex max-w-[85%] flex-col items-end' : 'flex max-w-[84%] flex-col items-start gap-2';
+
+    const bubble = document.createElement('div');
+    bubble.className =
+      sender === 'user'
+        ? 'whitespace-pre-line rounded-2xl rounded-br-sm bg-lsse-teal px-4 py-2.5 text-sm leading-relaxed text-white shadow-xs'
+        : 'whitespace-pre-line rounded-2xl rounded-bl-sm border border-lsse-dark/8 bg-white px-4 py-2.5 text-sm leading-relaxed text-lsse-dark shadow-xs';
+    bubble.textContent = reply.text;
+    col.appendChild(bubble);
+
+    if (sender === 'bot' && reply.cta) {
+      const link = document.createElement('a');
+      link.href = reply.cta.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className =
+        'inline-flex items-center gap-1.5 rounded-full bg-lsse-green px-3.5 py-1.5 text-xs font-bold text-lsse-dark shadow-xs transition-colors hover:bg-lsse-green-dark hover:text-white';
+      link.textContent = `${reply.cta.label} →`;
+      col.appendChild(link);
+    }
+
+    row.appendChild(col);
+    messagesEl.appendChild(row);
+    scrollToBottom();
+  };
+
+  const showTyping = () => {
+    if (!messagesEl) return null;
+    const row = document.createElement('div');
+    row.className = 'flex items-end gap-2';
+    row.appendChild(createTayMiniAvatar());
+
+    const typing = document.createElement('div');
+    typing.className =
+      'inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-lsse-dark/8 bg-white px-4 py-3 shadow-xs';
+    typing.setAttribute('aria-label', 'Tay está digitando');
+    for (let i = 0; i < 3; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'lsse-typing-dot h-1.5 w-1.5 rounded-full bg-lsse-teal';
+      typing.appendChild(dot);
+    }
+    row.appendChild(typing);
+    messagesEl.appendChild(row);
+    scrollToBottom();
+    return row;
+  };
+
+  const seedGreeting = () => {
+    if (!messagesEl) return;
+    messagesEl.innerHTML = '';
+    setTayState('idle', '👋', 'Pronta para conversar');
+    appendMessage('bot', {
+      text: 'Oi! Eu sou a Tay, CEO da LSSE — Luis Sousa Software Engineering 😊\n\nEscolha uma pergunta abaixo ou escreva sua dúvida que eu respondo agora mesmo!',
+    });
+  };
+
+  const speakReaction = (emoji: string, duration = 2200) => {
+    window.clearTimeout(stateTimer);
+    setTayState('speaking', emoji, 'Tay respondeu');
+    stateTimer = window.setTimeout(() => {
+      setTayState('idle', undefined, 'Pronta para conversar');
+    }, duration);
+  };
+
+  const handleUserMessage = (raw: string) => {
+    const text = raw.trim();
+    if (!text) return;
+    appendMessage('user', { text });
+    const typingEl = showTyping();
+    window.clearTimeout(stateTimer);
+    setTayState('thinking', '🤔', 'Pensando na resposta...');
+
+    const answer = findAnswer(text);
+    window.setTimeout(() => {
+      typingEl?.remove();
+      appendMessage('bot', answer);
+      speakReaction(answer.emoji ?? '✨', 2400);
+    }, 520);
+  };
+
+  const setOpen = (open: boolean) => {
+    if (!panel || !toggleBtn || !iconOpen || !iconClose || !badge) return;
+    panel.classList.toggle('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute(
+      'aria-label',
+      open ? 'Fechar chat com a Tay' : 'Conversar com a Tay, CEO da LSSE',
+    );
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    iconClose.classList.toggle('inline-flex', open);
+    badge.classList.toggle('hidden', open);
+    if (callout && !calloutDismissed) {
+      callout.classList.toggle('hidden', open);
+    }
+    if (open) {
+      speakReaction('👋', 1600);
+      input?.focus();
+      scrollToBottom();
+    } else {
+      window.clearTimeout(stateTimer);
+      setTayState('idle');
+    }
+  };
+
+  seedGreeting();
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setOpen(!isOpen);
+  });
+
+  calloutTrigger?.addEventListener('click', () => setOpen(true));
+
+  calloutDismiss?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    calloutDismissed = true;
+    callout?.classList.add('hidden');
+  });
+
+  closeBtn?.addEventListener('click', () => setOpen(false));
+
+  resetBtn?.addEventListener('click', () => {
+    seedGreeting();
+    speakReaction('✨', 1400);
+    input?.focus();
+  });
+
+  stageAvatarBtn?.addEventListener('click', () => {
+    const friendlyReplies = [
+      'Oi de novo! Pode perguntar qualquer coisa sobre a LSSE ou o nosso trabalho com o Luis Sousa (LSSD) 😊',
+      'Adoro conversar! Me conte se você precisa de um site rápido, sistema sob medida ou modernização de legado 🚀',
+    ];
+    const msg = friendlyReplies[Math.floor(Math.random() * friendlyReplies.length)];
+    appendMessage('bot', { text: msg, emoji: '😄' });
+    speakReaction('😄', 1800);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggleBtn.focus();
+    }
+  });
+
+  quickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const prompt = btn.getAttribute('data-prompt');
+      if (prompt) handleUserMessage(prompt);
+    });
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input) return;
+    const val = input.value;
+    input.value = '';
+    handleUserMessage(val);
+  });
+</script>

@@ -1,0 +1,49 @@
+---
+interface Props {
+  variant?: 'horizontal' | 'vertical' | 'symbol';
+  theme?: 'light' | 'dark';
+  class?: string;
+}
+
+const {
+  variant = 'horizontal',
+  theme = 'light',
+  class: className = '',
+} = Astro.props;
+
+const srcMap = {
+  horizontal: {
+    light: '/images/lsse-logo-horizontal.png',
+    dark: '/images/lsse-logo-horizontal-dark.png',
+  },
+  vertical: {
+    light: '/images/lsse-logo-vertical.png',
+    dark: '/images/lsse-logo-vertical.png',
+  },
+  symbol: {
+    light: '/images/lsse-symbol.png',
+    dark: '/images/lsse-symbol-light.png',
+  },
+};
+
+const sizeMap = {
+  horizontal: { width: 1040, height: 260 },
+  vertical: { width: 860, height: 540 },
+  symbol: { width: 333, height: 293 },
+};
+
+const src = srcMap[variant][theme];
+const { width, height } = sizeMap[variant];
+const alt = variant === 'symbol'
+  ? 'Símbolo LSSE'
+  : 'LSSE — Luis Sousa Software Engineering';
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  class={className}
+  decoding="async"
+/>

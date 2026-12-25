@@ -1,0 +1,75 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'LSSE — Luis Sousa Software Engineering',
+  description = 'Agência de engenharia de software liderada por Luis Sousa. Arquitetura, desenvolvimento sob medida, modernização de sistemas legados e consultoria técnica.',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL('/images/og-image.png', Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'LSSE — Luis Sousa Software Engineering',
+  alternateName: 'LSSE',
+  url: 'https://lsse.agency',
+  logo: 'https://lsse.agency/images/lsse-logo-vertical.png',
+  description,
+  founder: {
+    '@type': 'Person',
+    name: 'Luis Sousa',
+    alternateName: 'LSSD',
+    jobTitle: 'CVO — Chief Visionary Officer',
+    url: 'https://luissousa.dev',
+  },
+  sameAs: ['https://www.linkedin.com/company/lssoftwareengineering'],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#007A93" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Luis Sousa — LSSE" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="LSSE — Luis Sousa Software Engineering" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-lsse-light text-lsse-dark antialiased">
+    <slot />
+  </body>
+</html>
